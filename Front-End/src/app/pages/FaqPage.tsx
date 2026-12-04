@@ -300,12 +300,18 @@ export default function FaqPage() {
             Can't find the answer you're looking for? Reach out to our founders directly via WhatsApp or Email. We usually reply within a few hours.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 relative z-10 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 relative z-10 w-full sm:w-auto">
             <a 
               href="mailto:vanshvijay9784@gmail.com" 
               className="px-8 py-4 rounded-xl bg-zinc-800 dark:bg-white text-white dark:text-black font-semibold hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors duration-300 w-full sm:w-auto text-center"
             >
-              Email Support
+              Email Vansh
+            </a>
+            <a 
+              href="mailto:prateekpatidar38@gmail.com" 
+              className="px-8 py-4 rounded-xl bg-zinc-800 dark:bg-white text-white dark:text-black font-semibold hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors duration-300 w-full sm:w-auto text-center"
+            >
+              Email Prateek
             </a>
             <a 
               href="https://wa.me/918529975095" 

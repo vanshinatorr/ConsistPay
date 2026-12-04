@@ -1,6 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Instagram, Linkedin, MessageCircle } from "lucide-react";
+import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+
+const FOUNDER_SOCIALS = [
+  {
+    name: "Vansh",
+    instagram: "https://instagram.com/vansh_vj",
+    linkedin: "https://www.linkedin.com/in/vansh-vijay/",
+  },
+  {
+    name: "Prateek",
+    instagram: "https://www.instagram.com/prateek__10x?cnvx=MWRlMnp4czdld3NkZA==",
+    linkedin: "https://www.linkedin.com/in/prateekpatidar1008",
+  },
+];
 
 interface FooterProps {
   className?: string;
@@ -30,24 +43,34 @@ export function Footer({ className }: FooterProps = {}) {
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center gap-2">
-              <a
-                href="https://instagram.com/vansh_vj"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/[0.04] bg-zinc-55 dark:bg-white/[0.02] flex items-center justify-center text-zinc-500 dark:text-zinc-450 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/[0.05] transition-all"
-              >
-                <Instagram className="w-3.5 h-3.5" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/vansh-vijay/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/[0.04] bg-zinc-55 dark:bg-white/[0.02] flex items-center justify-center text-zinc-500 dark:text-zinc-450 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/[0.05] transition-all"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-              </a>
+            <div className="flex flex-wrap items-center gap-4">
+              {FOUNDER_SOCIALS.map((founder) => (
+                <div key={founder.name} className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-semibold text-zinc-500 dark:text-zinc-400 mr-0.5">
+                    {founder.name}
+                  </span>
+                  <a
+                    href={founder.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`${founder.name} on Instagram`}
+                    aria-label={`${founder.name} on Instagram`}
+                    className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/[0.04] bg-zinc-55 dark:bg-white/[0.02] flex items-center justify-center text-zinc-500 dark:text-zinc-450 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/[0.05] transition-all"
+                  >
+                    <Instagram className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={founder.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    title={`${founder.name} on LinkedIn`}
+                    aria-label={`${founder.name} on LinkedIn`}
+                    className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-white/[0.04] bg-zinc-55 dark:bg-white/[0.02] flex items-center justify-center text-zinc-500 dark:text-zinc-450 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/[0.05] transition-all"
+                  >
+                    <Linkedin className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -77,15 +100,24 @@ export function Footer({ className }: FooterProps = {}) {
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed mb-3 font-normal max-w-xs">
               Have questions? Connect directly with support or chat with the founder on WhatsApp for instant assistance.
             </p>
-            <a
-              href="https://wa.me/918529975095"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 hover:border-emerald-500/40 text-emerald-700 dark:text-emerald-450 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg text-[11px] font-bold transition-all duration-300 cursor-pointer shadow-md shadow-emerald-500/5 hover:scale-[1.01]"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              Chat on WhatsApp
-            </a>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="https://wa.me/918529975095"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 hover:border-emerald-500/40 text-emerald-700 dark:text-emerald-450 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg text-[11px] font-bold transition-all duration-300 cursor-pointer shadow-md shadow-emerald-500/5 hover:scale-[1.01]"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                Chat on WhatsApp
+              </a>
+              <a
+                href="mailto:prateekpatidar38@gmail.com"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white rounded-lg text-[11px] font-bold transition-all duration-300 cursor-pointer"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                Email Prateek
+              </a>
+            </div>
           </div>
 
         </div>
